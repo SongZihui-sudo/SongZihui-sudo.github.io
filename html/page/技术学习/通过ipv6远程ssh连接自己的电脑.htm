@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/default.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+
+    <!-- and it's easy to individually load additional languages -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/go.min.js"></script>
+    <title>通过ipv6远程ssh连接自己的电脑</title>
+</head>
+
+<body>
+    <h1>通过ipv6远程ssh连接自己的电脑</h1>
+
+    <p>
+        因为 IPv6 地址空间足够大，可以给每台设备分配全球唯一的公网 IP 地址，不需要像 IPv4 那样普遍依赖 NAT。这样就可以不用内网穿透也可以远程访问自己的电脑。
+    </p>
+
+    <h2> 具体的步骤 </h2>
+
+    <p>
+        查询 ip 和用户名
+        <br>
+        <code class="bash" >
+            ipconfig
+            whoami
+        </code>
+        <br>
+        如果没显示当前电脑的 ipv6 地址就需要打开，使用下面的命令：
+        <br>
+        检查是否打开了 ipv6： 
+        <br>
+        <code class="bash">
+            Get-NetAdapterBinding -Name "以太网" -ComponentID ms_tcpip6
+        </code>
+        <br>
+        打开 ipv6:
+        <br> 
+        <code class="bash">
+            Enable-NetAdapterBinding -Name "以太网" -ComponentID ms_tcpip6
+        </code>
+        <br>
+        这样的话在查一下 ip 就可以看到当前电脑的 ipv6 地址了。然后直接 ssh 连接就可以远程访问自己的电脑了。
+        <br>
+        <code class="bash">
+            ssh -6 <name>@xxx:xxx:xxx:xxx::xxx
+        </code>
+    </p>
+
+</body>
+
+</html>
